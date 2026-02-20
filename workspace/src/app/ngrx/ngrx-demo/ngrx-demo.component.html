@@ -1,0 +1,66 @@
+<div class="container">
+    <h2>NgRx Demo</h2>
+    <p>This is a placeholder for the NgRx demo component. Here we will demonstrate how to use NgRx for state management
+        in Angular applications.</p>
+    <p>Building Blocks of NgRx:</p>
+    <ul>
+        <li>Store: Centralized state management</li>
+        <li>Actions: What they are: Plain objects that describe what happened in the app.</li>
+        <li>Reducers: Pure functions that take the current state + an action, and return a new state.</li>
+        <li>Effects: Handle side effects</li>
+        <li>Selectors: Extract data from the store . Functions to query slices of state.</li>
+    </ul>
+</div>
+
+<ng-container>
+    <div class="container text-center mt-5">
+        <h3>Example: Increment Counter</h3>
+        <p>This example demonstrates how to use NgRx to manage a simple counter state.</p>
+        <h2 class="mb-4">Counter Demo</h2>
+
+        <div class="btn-group mb-3" role="group">
+            <button (click)="incrementCounter()" class="btn btn-success btn-lg px-4">+</button>
+            <button (click)="decrementCounter()" class="btn btn-danger btn-lg px-4">-</button>
+            <button (click)="resetCounter()" class="btn btn-secondary btn-lg px-4">Reset</button>
+        </div>
+
+        <div class="counter-display mt-3">
+            <span class="badge bg-primary fs-3">
+                {{ counter$ | async }}
+            </span>
+        </div>
+    </div>
+</ng-container>
+
+<!-- Need card  to show cart value with first column as Vehicle 2nd Price ,3rd Quantity - should +/- to change quantity value and below Total section Subtotal ,taxt and total value -->
+<ng-container>
+    <div class="container mt-5">
+        <h3>Example: Shopping Cart</h3>
+        <p class="text-muted" highlight>This example demonstrates how to use NgRx to manage a shopping cart state.</p>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                Shopping Cart
+            </div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between align-items-center" *ngFor="let item of cartItems()">
+                    <div>
+                        <h5>{{ item.name }}</h5>
+                        <p>Price: {{ item.price | currency }}</p>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <button (click)="decreaseQuantity(item)" class="btn btn-danger btn-sm me-2">-</button>
+                        <span class="badge bg-secondary">{{ item.quantity() }}</span>
+                        <button (click)="increaseQuantity(item)" class="btn btn-success btn-sm ms-2">+</button>
+                    </div> 
+                </li>
+            </ul>
+            <div class="card-footer">
+                <h4 class="text-center fs-7 bg-light">Values will Update Using Signal Feature</h4>
+                <h5>Subtotal: {{ subtotal() | currency }}</h5>
+                <h5>Tax: {{ tax() | currency }}</h5>
+                <h4>Total: {{ total() | currency }}</h4>
+            </div>
+        </div>
+    </div>d
+</ng-container>

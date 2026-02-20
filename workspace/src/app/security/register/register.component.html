@@ -1,0 +1,84 @@
+<div class="container">
+    <div class="row">
+        <h4>Register</h4>
+        <small class="text-muted">Reactive Forms : Please fill in the form below to create an account</small>
+    </div>
+    <div class="row">
+        <form [formGroup]="registerForm">
+            <div class="mb-3">
+                <label for="firstName" class="form-label">First Name</label>
+                <input type="text" id="firstName" class="form-control" formControlName="firstName" />
+                @if(f['firstName'].touched && f['firstName'].invalid) {
+                <div class="text-danger">
+                    @if(registerForm.get('firstName')?.errors?.['required']) {
+                    First Name is required.
+                    }
+                </div>
+                }
+            </div>
+
+            <div class="mb-3">
+                <label for="lastName" class="form-label">Last Name</label>
+                <input type="text" id="lastName" class="form-control" formControlName="lastName" />
+                @if(f['lastName'].touched && f['lastName'].invalid) {
+                <div class="text-danger">
+                    @if(registerForm.get('lastName')?.errors?.['required']) {
+                    Last Name is required.
+                    }
+                </div>
+                }
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email/UserName</label>
+                <input type="email" id="email" class="form-control" formControlName="email" />
+                @if (f['email'].touched && f['email'].invalid) {
+                <div class="text-danger">
+                    @if(registerForm.get('email')?.errors?.['required']) {
+                    Email is required.
+                    }
+                    @if(registerForm.get('email')?.errors?.['email']) {
+                    Invalid email format.
+                    }
+                </div>
+                }
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" id="password" class="form-control" formControlName="password" />
+                @if (f['password'].touched && f['password'].invalid) {
+                <div class="text-danger">
+                    @if(registerForm.get('password')?.errors?.['required']) {
+                    Password is required.
+                    }
+                    @if(registerForm.get('password')?.errors?.['minlength']) {
+                    Password must be at least 6 characters long.
+                    }
+                </div>
+                }
+            </div>
+
+            <div class="mb-3">
+                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                <input type="password" id="confirmPassword" class="form-control" formControlName="confirmPassword" />
+                <!-- Control-level errors -->
+                @if (f['confirmPassword'].touched && f['confirmPassword'].invalid) {
+                <div class="text-danger">
+                    @if (registerForm.get('confirmPassword')?.errors?.['required']) {
+                    Confirm Password is required.
+                    }
+                    @if (registerForm.get('confirmPassword')?.errors?.['minlength']) {
+                    Confirm Password must be at least 6 characters.
+                    }
+                </div>
+                }
+                <!-- Group-level mismatch error -->
+                @if (f['confirmPassword'].touched && registerForm.errors?.['mismatch']) {
+                <div class="text-danger">Passwords do not match.</div>
+                }
+            </div>
+            <button type="submit" (click)="registerUser()" class="btn btn-success">Register</button>
+        </form>
+    </div>
+</div>

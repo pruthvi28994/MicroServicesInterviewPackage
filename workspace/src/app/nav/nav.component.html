@@ -1,0 +1,19 @@
+<!-- Create routing nav header soo i can switch between different demo components -->
+<div class="container d-flex justify-content-between align-items-center py-3">
+  <header class="header h4 mb-0">{{ currentUserLoggedIn }} Angular knowledge base </header>
+  <div class="links">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a> |
+    <ng-container *ngIf="isLoggedIn; else loggedOut">
+      <a routerLink="/rxjs-demo" routerLinkActive="active">RxJS Demo</a> |
+      <a routerLink="/pipes-demo" routerLinkActive="active">Pipes Demo</a> |
+      <a routerLink="/ngrx-demo" routerLinkActive="active">NgRx Demo</a> |
+      <a (click)="logout()">Logout</a>
+    </ng-container>
+
+    <ng-template #loggedOut>
+      <a routerLink="/login" routerLinkActive="active">Login</a> |
+    </ng-template>
+
+  </div>
+</div>
+<hr>

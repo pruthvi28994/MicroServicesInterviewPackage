@@ -1,0 +1,28 @@
+<!-- add h4 tags all interpollation below -->
+<h4>Lowercase Pipe :
+{{ title | lowercase }}
+</h4>
+<h4>Uppercase Pipe :
+{{ title | uppercase }}
+</h4>
+<h4>Titlecase Pipe :
+{{ title | titlecase }}
+</h4>
+
+<h4>Slice Pipe :
+{{ 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Consectetur tempore excepturi harum? Atque asperiores beatae repellendus consequuntur neque quia earum accusantium veniam est sed architecto nobis provident qui, doloribus, optio quasi. Dolorum, pariatur? Odit voluptate temporibus voluptatem neque qui sequi, repudiandae eos quam nemo cumque quis molestiae minima inventore, obcaecati dicta magni rem consequuntur assumenda ipsam deleniti quae architecto! Ratione, iure non consequuntur aliquid aut praesentium repellat, architecto facere sunt dolor similique autem soluta inventore! Praesentium quis aliquid eius id recusandae vel saepe impedit voluptate? Velit, vitae excepturi debitis nemo eius suscipit quia in, incidunt consequatur praesentium voluptas corrupti molestias?' | slice:0:25 }}
+</h4>
+
+<h4>Currency Pipe :
+{{ 200.89 | currency:'INR':true:'1.2-2' }}
+</h4>
+
+<h4>Percent Pipe :
+{{ 98.89 | percent:'1.0-0' }}
+</h4>
+
+<h4>Date Pipe :
+{{ 12/02/2024 | date:'fullDate' }}
+
+{{ 12/02/2024 | date:'shortTime' }}
+</h4>

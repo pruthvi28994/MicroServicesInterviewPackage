@@ -1,0 +1,52 @@
+<!-- Create login form with username and password fields using reactive forms -->
+<!-- use @Ngif instead of *ngIf -->
+<div class="container">
+    @if(!errorMessage && loginResponse) {
+    <div class="alert alert-success mt-3" role="alert">
+        Prutzz loves Shrutzz 😊
+    </div>
+    }
+    <div class="row">
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <div class="col-md-6 mb-3">
+                <label for="Email" class="form-label">Email/UserName</label>
+                <input type="text" id="userName" class="form-control" formControlName="email" />
+                @if(loginForm.get('email')?.touched && loginForm.get('email')?.invalid) {
+                <div class="text-danger">
+                    @if(loginForm.get('email')?.errors?.['required']) {
+                    Email is required.
+                    }
+                    @if(loginForm.get('email')?.errors?.['email']) {
+                    Invalid email format.
+                    }
+                </div>
+                }
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" id="password" class="form-control" formControlName="password" />
+                @if(loginForm.get('password')?.touched && loginForm.get('password')?.invalid) {
+                <div class="text-danger">
+                    @if(loginForm.get('password')?.errors?.['required']) {
+                    Password is required.
+                    }
+                    @if(loginForm.get('password')?.errors?.['minlength']) {
+                    Password must be at least 6 characters long.
+                    }
+                </div>
+                }
+            </div>
+
+            <button type="submit" class="btn btn-primary" [disabled]="loading">
+                {{ loading ? 'Logging in...' : 'Login' }}
+            </button>
+            <a routerLink="/register">Register</a>
+            @if(errorMessage) {
+            <div class="alert alert-danger mt-3">
+                {{ errorMessage }}
+            </div>
+            }
+        </form>
+    </div>
+</div>

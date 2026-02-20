@@ -1,0 +1,60 @@
+<h1>Reactive Extension for JavaScript (RxJS)</h1>
+<p>Description : RxJS is a library for composing asynchronous and event-based programs by using observable sequences. It
+    provides powerful operators to work with streams of data, making it easier to handle complex asynchronous operations
+    in
+    JavaScript applications.</p>
+
+
+<h2>Observable Creation</h2>
+<p>Description: Observable creation is the process of creating an observable object that emits values over time.
+    Observables are a core concept in RxJS and are used to represent streams of data that can be subscribed to.</p>
+
+
+
+<h2>Observer</h2>
+<p>Description: An Observer is an object that defines callback functions to handle the values emitted by an Observable.
+    It typically includes three methods: next, error, and complete.</p>
+
+<h2>Subscription</h2>
+<p>Description: A Subscription represents the execution of an Observable. It is used to manage the lifecycle of the
+    observable stream, allowing you to unsubscribe from it when you no longer need to receive values.</p>
+ <p>Values Emmited are :: {{ numberSubscriptions.length }} </p>
+ <p>Values Emmited with Delay :: {{ numberSubscriptionsDelay.length }}</p>
+
+
+ <h2>Promise</h2>
+<p>Description: A Promise is a built-in JavaScript object that represents the eventual completion (or failure) of an
+    asynchronous operation and its resulting value. Promises are used to handle asynchronous operations in a more
+    manageable way compared to traditional callback functions.</p>
+<p>{{ countryList$ | async }}</p>
+<!-- add line tag -->
+<hr>
+<h2>Operators</h2>
+<p>Description: Operators are functions that enable you to transform, filter, and manipulate the data emitted by
+    Observables.
+    They are used to create complex data processing pipelines in a declarative manner.</p>
+<h3>Commonly Used Operators</h3>
+<ul>
+    <li>map: Transforms each value emitted by an Observable by applying a function to it.</li>
+    <li>filter: Filters the values emitted by an Observable based on a predicate function.</li>
+    <li>mergeMap: Projects each source value to an Observable which is merged in the output Observable.</li>
+    <li>switchMap: Projects each source value to an Observable which is flattened in the output Observable, emitting
+        values only from the most recently projected Observable.</li>
+    <li>debounceTime: Emits a value from the source Observable only after a particular time span has passed without
+        another source emission.</li>
+</ul>
+
+
+
+<hr>
+<h2>Subjects</h2>
+<p>Description: A Subject is a special type of Observable that allows values to be multicasted to
+    multiple Observers.
+    It acts as both an Observable and an Observer, enabling you to emit values to multiple subscribers.</p>
+<h3>Types of Subjects</h3>
+<ul>
+    <li>Subject: The basic Subject that allows multicasting of values to multiple subscribers.Value ::: {{ subjectResult }}</li>
+    <li>BehaviorSubject: A Subject that requires an initial value and emits its current value to new subscribers. Value ::: {{ behaviorSubjectResult }}</li>
+    <li>ReplaySubject: A Subject that records multiple values and replays them to new subscribers. Value ::: {{ replaySubjectResult }}</li>
+    <li>AsyncSubject: A Subject that only emits the last value to its subscribers when it completes. Value ::: {{ asyncSubjectResult }}</li>
+</ul>
